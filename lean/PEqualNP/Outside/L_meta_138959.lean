@@ -107,6 +107,7 @@ lemma active_flip_inactive {n : ℕ} (C : AndCountCircuit n) (f : Fin C.size →
       exact Active.step ih hb hba
   exact ⟨fun k => ⟨hfwd k, hback k⟩, hfg⟩
 
+-- Horner-form 8-bit mask: instant testBit, < 256, and kernel-reducible!
 def bvMask (p : Fin 8 → Bool) : Nat :=
   (if p 0 then 1 else 0) + 2 * ((if p 1 then 1 else 0) + 2 * ((if p 2 then 1 else 0) + 2 *
   ((if p 3 then 1 else 0) + 2 * ((if p 4 then 1 else 0) + 2 * ((if p 5 then 1 else 0) + 2 *
