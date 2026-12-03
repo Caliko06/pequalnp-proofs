@@ -207,27 +207,26 @@ theorem size_ge_of_mis_finset {n k : ℕ}
   have hpow : 2 ^ C.size ≤ 2 ^ (k - 1) := Nat.pow_le_pow_right (by omega) hle'
   omega
 
+theorem refute_of_mis {n N : ℕ} (adj : Fin n → Fin n → Prop)
+    (M : Finset (Finset (Fin n)))
+    (hmis : ∀ I ∈ M, (∀ a ∈ I, ∀ b ∈ I, ¬ adj a b) ∧ (∀ u : Fin n, u ∉ I → ∃ a ∈ I, adj u a))
+    (hcov : ∀ v : Fin n, ∃ I ∈ M, v ∈ I)
+    (hcard : 2 ^ N < M.card) :
+    ¬ ∃ C : AndCountCircuit n, C.WellFormed ∧ C.size ≤ N ∧ ∀ I : Finset (Fin n),
+      ((∀ a ∈ I, ∀ b ∈ I, ¬ adj a b) ∧ (∀ u : Fin n, u ∉ I → ∃ a ∈ I, adj u a)) →
+      C.eval I = false ∧ ∀ u : Fin n, u ∉ I → C.eval (insert u I) = true := by
+  rintro ⟨C, _, hsize, hC⟩
+  have hle := card_mis_le_two_pow_size C M hcov (fun I hIM => hC I (hmis I hIM))
+  have hpow : 2 ^ C.size ≤ 2 ^ N := Nat.pow_le_pow_right (by omega) hsize
+  omega
+
 end PEqualNP.Outside.L_meta_138843_aux
 
-set_option maxHeartbeats 0 in
+set_option maxRecDepth 100000 in
+set_option synthInstance.maxSize 4096 in
+set_option synthInstance.maxHeartbeats 400000 in
 theorem PEqualNP.Outside.L_meta_138843 :
     ¬ (let adj : Fin 8 → Fin 8 → Prop := fun a b => (a.val = 0 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 0) ∨ (a.val = 0 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 0) ∨ (a.val = 1 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 1) ∨ (a.val = 2 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 2) ∨ (a.val = 3 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 3) ∨ (a.val = 4 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 4) ∨ (a.val = 5 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 5) ∨ (a.val = 6 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 6); ∃ C : PEqualNP.AndCount.AndCountCircuit 8, C.WellFormed ∧ C.size ≤ 3 ∧ ∀ I : Finset (Fin 8), ((∀ a ∈ I, ∀ b ∈ I, ¬ adj a b) ∧ (∀ u : Fin 8, u ∉ I → ∃ a ∈ I, adj u a)) → C.eval I = false ∧ ∀ u : Fin 8, u ∉ I → C.eval (insert u I) = true) := by
-  intro h
-  dsimp only at h
-  obtain ⟨C, _, hsz, hC⟩ := h
-  let adjB : Fin 8 → Fin 8 → Bool := fun a b => (([10, 21, 194, 225, 226, 216, 188, 124] : List ℕ).getD a.val 0).testBit b.val
-  have hadj : ∀ a b : Fin 8, (fun a b => (a.val = 0 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 0) ∨ (a.val = 0 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 0) ∨ (a.val = 1 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 1) ∨ (a.val = 2 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 2) ∨ (a.val = 3 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 3) ∨ (a.val = 4 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 4) ∨ (a.val = 5 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 5) ∨ (a.val = 6 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 6)) a b ↔ adjB a b = true := by
-    intro a b; fin_cases a <;> fin_cases b <;> decide
-  let M : Finset (Finset (Fin 8)) := {{(1 : Fin 8), (3 : Fin 8)}, {(0 : Fin 8), (2 : Fin 8), (4 : Fin 8)}, {(2 : Fin 8), (3 : Fin 8), (4 : Fin 8)}, {(1 : Fin 8), (5 : Fin 8)}, {(0 : Fin 8), (2 : Fin 8), (5 : Fin 8)}, {(0 : Fin 8), (6 : Fin 8)}, {(1 : Fin 8), (6 : Fin 8)}, {(0 : Fin 8), (7 : Fin 8)}, {(1 : Fin 8), (7 : Fin 8)}}
-  have hcov : ∀ v : Fin 8, ∃ I ∈ M, v ∈ I := by decide +kernel
-  have hmisB : ∀ I ∈ M, (∀ a ∈ I, ∀ b ∈ I, adjB a b = false) ∧ (∀ u : Fin 8, u ∉ I → ∃ a ∈ I, adjB u a = true) := by decide +kernel
-  have hcard : 2 ^ 3 < M.card := by decide +kernel
-  have heval : ∀ I ∈ M, C.eval I = false ∧ ∀ u, u ∉ I → C.eval (insert u I) = true := by
-    intro I hI
-    obtain ⟨h1, h2⟩ := hmisB I hI
-    refine hC I ⟨fun a ha b hb h => ?_, fun u hu => ?_⟩
-    · have := (hadj a b).mp h; rw [h1 a ha b hb] at this; exact Bool.false_ne_true this
-    · obtain ⟨a, ha, hab⟩ := h2 u hu; exact ⟨a, ha, (hadj u a).mpr hab⟩
-  have hle := PEqualNP.Outside.L_meta_138843_aux.card_mis_le_two_pow_size C M hcov heval
-  have hpow : 2 ^ C.size ≤ 2 ^ 3 := Nat.pow_le_pow_right (by omega) hsz
-  omega
+  exact PEqualNP.Outside.L_meta_138843_aux.refute_of_mis (N := 3) (fun a b => (a.val = 0 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 0) ∨ (a.val = 0 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 0) ∨ (a.val = 1 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 1) ∨ (a.val = 2 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 2) ∨ (a.val = 3 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 3) ∨ (a.val = 3 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 3) ∨ (a.val = 4 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 4) ∨ (a.val = 4 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 4) ∨ (a.val = 5 ∧ b.val = 6) ∨ (a.val = 6 ∧ b.val = 5) ∨ (a.val = 5 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 5) ∨ (a.val = 6 ∧ b.val = 7) ∨ (a.val = 7 ∧ b.val = 6))
+    ({({1, 3} : Finset (Fin 8)), ({0, 2, 4} : Finset (Fin 8)), ({2, 3, 4} : Finset (Fin 8)), ({1, 5} : Finset (Fin 8)), ({0, 2, 5} : Finset (Fin 8)), ({0, 6} : Finset (Fin 8)), ({1, 6} : Finset (Fin 8)), ({0, 7} : Finset (Fin 8)), ({1, 7} : Finset (Fin 8))} : Finset (Finset (Fin 8)))
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
